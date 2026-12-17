@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Paste rich text, get clean Markdown for Obsidian. Runs entirely in your browser." />
+    <title>Paste2Vault - clipboard to Markdown</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Paste2Vault</h1>
+      <p>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> (<kbd>⌘</kbd> + <kbd>V</kbd> on Mac) anywhere on this page.</p>
+      <div id="paste-zone" contenteditable="true" inputmode="none" role="textbox" aria-label="Paste here">Tap or click here, then paste</div>
+      <p><label><input id="ascii" type="checkbox" /> Plain ASCII punctuation (“ ” — … become " --- ...), from the next paste</label></p>
+      <p id="status" role="status">Your content stays in this browser. Nothing is uploaded.</p>
+      <ol id="instructions">
+        <li>Copy text from a web page, Google Docs, Word or elsewhere.</li>
+        <li>Paste it here.</li>
+        <li>Copy the Markdown into Obsidian or any Markdown editor.</li>
+      </ol>
+      <section id="result" hidden>
+        <label for="output">Markdown</label> <span id="stats"></span>
+        <textarea id="output" rows="18" spellcheck="false"></textarea>
+        <button id="copy" type="button">Copy Markdown</button>
+        <button id="clear" type="button">Clear</button>
+      </section>
+      <p><small>Converter adapted from <a href="https://github.com/euangoddard/clipboard2markdown">clipboard2markdown</a> (<a href="/licenses.txt">MIT licence</a>).</small></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
